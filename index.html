@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dylan Kauffman | Graphics and rendering</title>
-<meta name="description" content="Dylan Kauffman, Clemson '27 Computer Science. Graphics, rendering, and physics engine programming. Portfolio, resume, and projects.">
+<meta name="description" content="Dylan Kauffman, Clemson '27 Computer Science. Real-time rendering, ray marching, and physically based simulation in C++. Portfolio, resume, and projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -83,10 +83,10 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 8px;
   }
-  .grid figure { margin: 0; aspect-ratio: 1 / 1; background: #d3d7dd; overflow: hidden; }
+  .grid figure { margin: 0; aspect-ratio: 4 / 3; background: #d3d7dd; overflow: hidden; }
   .grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 720px) {
     .grid { grid-template-columns: repeat(2, 1fr); }
@@ -115,10 +115,11 @@
 <header>
   <div class="wrap">
     <h1>Dylan Kauffman</h1>
-    <p class="tagline">Computer Science at Clemson, class of 2027. I build rendering and physics engines in C++.</p>
+    <p class="tagline">Computer Science at Clemson, class of 2027. I work in C++ on real-time rendering, ray marching, and physically based simulation.</p>
     <p class="links">
       <a href="https://github.com/Ljuvay">GitHub</a>
-      <a href="mailto:YOUR_EMAIL@example.com">dckauff@clemson.edu</a>
+      <a href="https://www.youtube.com/@Luvayy/featured">YouTube dev logs</a>
+      <a href="mailto:dckauff@clemson.edu">dckauff@clemson.edu</a>
     </p>
     <nav role="tablist" aria-label="Sections">
       <button role="tab" id="tab-portfolio" aria-controls="portfolio" data-tab="portfolio">Portfolio</button>
@@ -134,34 +135,27 @@
   <section id="portfolio" role="tabpanel" aria-labelledby="tab-portfolio">
     <h2>Demo reel</h2>
     <div class="reel">
-      <!-- Option A: video file in your repo (GitHub web upload limit is 25 MB per file) -->
+      <!-- Swap this video ID for your demo reel when it's ready -->
+      <iframe src="https://www.youtube.com/embed/CRprwvlO0gw" title="TEngine scene editor demo" allowfullscreen loading="lazy"></iframe>
+      <!-- Or host an mp4 in your repo (GitHub web upload limit is 25 MB):
       <video controls preload="metadata" poster="images/reel-poster.jpg">
         <source src="video/demo-reel.mp4" type="video/mp4">
-        Your browser can't play this video.
       </video>
-      <!-- Option B: unlisted YouTube video. Delete the <video> above and use this instead:
-      <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Demo reel" allowfullscreen></iframe>
       -->
     </div>
 
     <h2>Renders</h2>
     <div class="grid">
-      <figure><img loading="lazy" src="images/render-01.jpg" alt="Describe render 1"></figure>
-      <figure><img loading="lazy" src="images/render-02.jpg" alt="Describe render 2"></figure>
-      <figure><img loading="lazy" src="images/render-03.jpg" alt="Describe render 3"></figure>
-      <figure><img loading="lazy" src="images/render-04.jpg" alt="Describe render 4"></figure>
-      <figure><img loading="lazy" src="images/render-05.jpg" alt="Describe render 5"></figure>
-      <figure><img loading="lazy" src="images/render-06.jpg" alt="Describe render 6"></figure>
-      <figure><img loading="lazy" src="images/render-07.jpg" alt="Describe render 7"></figure>
-      <figure><img loading="lazy" src="images/render-08.jpg" alt="Describe render 8"></figure>
-      <figure><img loading="lazy" src="images/render-09.jpg" alt="Describe render 9"></figure>
-      <figure><img loading="lazy" src="images/render-10.jpg" alt="Describe render 10"></figure>
-      <figure><img loading="lazy" src="images/render-11.jpg" alt="Describe render 11"></figure>
-      <figure><img loading="lazy" src="images/render-12.jpg" alt="Describe render 12"></figure>
-      <figure><img loading="lazy" src="images/render-13.jpg" alt="Describe render 13"></figure>
-      <figure><img loading="lazy" src="images/render-14.jpg" alt="Describe render 14"></figure>
-      <figure><img loading="lazy" src="images/render-15.jpg" alt="Describe render 15"></figure>
-      <figure><img loading="lazy" src="images/render-16.jpg" alt="Describe render 16"></figure>
+      <figure><img loading="lazy" src="images/TEngine.png" alt="TEngine scene render"></figure>
+      <figure><img loading="lazy" src="images/terrain.png" alt="Terrain render"></figure>
+      <figure><img loading="lazy" src="images/wetmaterials.png" alt="Wet materials render"></figure>
+      <figure><img loading="lazy" src="images/mandelbulb.png" alt="Mandelbulb ray-marched render"></figure>
+      <figure><img loading="lazy" src="images/FractalTower.png" alt="Fractal tower render"></figure>
+      <figure><img loading="lazy" src="images/Bunny.png" alt="Stanford Bunny render"></figure>
+      <figure><img loading="lazy" src="images/wisp.png" alt="Volumetric wisp render"></figure>
+      <figure><img loading="lazy" src="images/noise.png" alt="Volumetric noise render"></figure>
+      <figure><img loading="lazy" src="images/pyro.png" alt="Pyroclastic volume render"></figure>
+      <figure><img loading="lazy" src="images/spheres.png" alt="Spheres render"></figure>
     </div>
   </section>
 
@@ -169,37 +163,65 @@
   <section id="resume" role="tabpanel" aria-labelledby="tab-resume" hidden>
     <h2>Resume</h2>
     <p><a class="button" href="resume.pdf">Download PDF</a></p>
+    <p>Research interests: real-time rendering, ray tracing, global illumination, and physically based simulation.</p>
 
     <h3>Education</h3>
-    <p class="role">Clemson University, Computer Science with a math minor. Graduating May 2027.</p>
+    <p class="role">Clemson University. B.S. Computer Science, minor in Mathematical Sciences. Expected May 2027.</p>
+    <p>Coursework: Computer Graphics (Grad), Physically Based Visual Effects (Grad), Physical Modeling and Animation.</p>
 
-    <h3>Experience</h3>
-    <p class="role">Undergraduate researcher, DevLab, Clemson University</p>
+    <h3>Research and independent study</h3>
+    <p class="role">Undergraduate Researcher, Clemson DevLab. 2026 to present. Advisor: Dr. Paige Rodeghero.</p>
     <ul>
-      <li>Replace with one line on what you built or studied.</li>
-      <li>Replace with a result or tool you shipped.</li>
+      <li>Selected popular Python repositories, identified and categorized refactoring commits, and organized them for LLM-based reproduction and patch comparison.</li>
+      <li>Compared LLM-generated refactoring patches against human-authored originals. Found out-of-scope edits in 98% of patches. Findings contributed to a manuscript under review.</li>
     </ul>
-    <p class="role">Teaching assistant, CPSC 1020, Clemson University</p>
+    <p class="role">Independent Study, Real-Time Rendering. Aug 2026 to present. Advisor: Dr. Daljit Singh Dhillon.</p>
     <ul>
-      <li>Replace with what you do: labs, office hours, grading.</li>
+      <li>Studying advanced real-time rendering techniques through technical readings, paper analysis, and written summaries.</li>
+      <li>Translating concepts from the literature into pseudocode and C++/GLSL implementations.</li>
     </ul>
 
     <h3>Projects</h3>
-    <p class="role"><a href="https://github.com/Ljuvay/Turbulent">Turbulent</a>, custom C++ game engine</p>
+    <p class="role"><a href="https://github.com/Ljuvay/TEngine">TEngine</a>, custom real-time rendering engine. C++, OpenGL, GLSL, ImGui.</p>
     <ul>
-      <li>Replace with the features: renderer, physics, tools.</li>
+      <li>Modular engine with scene and resource management, CPU/GPU mesh separation, and a submit/flush forward-rendering pipeline.</li>
+      <li>Multi-light Blinn-Phong shading, shadow mapping, and chunk-based terrain with height-based material blending.</li>
+      <li>ImGui runtime editor for scene control and graphics experimentation. <a href="https://youtu.be/CRprwvlO0gw">Scene editor demo</a>.</li>
+    </ul>
+    <p class="role"><a href="https://github.com/Ljuvay/Pragma-Engine">Pragma Engine</a>, multithreaded SDF ray marcher. C++20, CMake, std::thread, TinyEXR.</p>
+    <ul>
+      <li>Modular CPU ray marcher for procedural SDF scenes, including Mandelbulb and fractal geometry.</li>
+      <li>Tile-based parallel rendering with static and dynamic scheduling. Up to 5.85x speedup over single-thread. Dynamic scheduling cut 8-thread render time about 15% versus static.</li>
+    </ul>
+    <p class="role">SDF and level-set rendering, Physically Based Visual Effects. C++, OpenEXR, OpenMP.</p>
+    <ul>
+      <li>CPU ray marcher with implicit shapes, CSG operations, and mesh-derived level sets. 120-frame EXR turntables parallelized with OpenMP. <a href="https://youtu.be/zZmuLOguXPs">Stanford Bunny demo</a>.</li>
+    </ul>
+    <p class="role">Physics simulation engine, Physical Modeling and Animation. C++, OpenGL.</p>
+    <ul>
+      <li>Particle, SPH fluid, soft-body, rigid-body, flocking, and coupled rigid/soft-body simulations on a fixed-timestep loop.</li>
     </ul>
 
-    <h3>Skills</h3>
-    <p>C++, OpenGL, GLSL. Add the rest.</p>
+    <h3>Teaching</h3>
+    <p class="role">Teaching Assistant, CPSC 1020. 2026 to present.</p>
+    <ul>
+      <li>Supported 28 students in introductory C++ labs and held office hours for 53 students on assignments and debugging.</li>
+    </ul>
+    <p class="role">Instructor, EdASE Summer Camp. Jul 2026.</p>
+    <ul>
+      <li>Taught game-development fundamentals in Scratch in a collaborative STEM camp supporting neurodiverse students.</li>
+    </ul>
+
+    <h3>Technical skills</h3>
+    <p>Languages: C++, Python, GLSL. Graphics: OpenGL, ImGui, OpenEXR. Tools: CMake, Git, GLFW, GLAD, GLM, stb_image, TinyEXR. Parallelism: std::thread, OpenMP.</p>
   </section>
 
   <!-- ABOUT -->
   <section id="about" role="tabpanel" aria-labelledby="tab-about" hidden>
     <h2>About</h2>
-    <p>I'm a senior at Clemson studying computer science. I'm aiming at graphics and rendering engineering, with AR and VR as a second interest. Replace this with two or three sentences in your own voice.</p>
-    <p>I build engines from scratch to learn how the pieces fit: renderers, lighting, physics. Name one thing you're working on right now.</p>
-    <p>Reach me at <a href="mailto:YOUR_EMAIL@example.com">dckauff@clemson.edu</a> or on <a href="https://github.com/Ljuvay">GitHub</a>.</p>
+    <p>I'm a computer science student at Clemson University (B.S., expected May 2027, minor in mathematics). I work primarily in C++ on computer graphics, real-time rendering, and physically based simulation. I'm applying to MS programs in graphics for fall 2027.</p>
+    <p>I'm building <a href="https://github.com/Ljuvay/TEngine">TEngine</a>, a custom C++/OpenGL engine, and studying real-time rendering through an independent study. I also do undergraduate research at <a href="https://clemsondevlab.com/">DevLab@Clemson</a> on AI-assisted software development and developer tooling, and I TA for CPSC 1020.</p>
+    <p>Follow the engine work on my <a href="https://www.youtube.com/@Luvayy/featured">YouTube dev logs</a>. Email me at <a href="mailto:dckauff@clemson.edu">dckauff@clemson.edu</a> or find me on <a href="https://github.com/Ljuvay">GitHub</a>.</p>
   </section>
 
 </main>
