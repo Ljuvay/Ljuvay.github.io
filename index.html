@@ -166,6 +166,19 @@
   -->
   <section id="portfolio" role="tabpanel" aria-labelledby="tab-portfolio">
 
+    <article class="project" id="latest-video">
+      <h2>Latest Video</h2>
+      <p class="meta">Newest upload from my YouTube channel</p>
+      <!--
+        This embeds the channel's uploads playlist, so the newest upload plays first and
+        the page updates by itself. To pin one specific video instead, use
+        https://www.youtube.com/embed/VIDEO_ID
+      -->
+      <div class="reel">
+        <iframe src="https://www.youtube.com/embed/videoseries?list=UUaQ2uqMV3kLh5NzMWfRXDgw" title="Latest video from Dylan Kauffman on YouTube" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </article>
+
     <article class="project" id="tengine">
       <h2>TEngine</h2>
       <p class="meta">Personal project &middot; C++, OpenGL, GLSL, ImGui</p>
@@ -180,9 +193,6 @@
         <a href="https://github.com/Ljuvay/TEngine">Code</a>
         <a href="https://www.youtube.com/@Luvayy/featured">Dev logs</a>
       </p>
-      <div class="reel">
-        <iframe src="https://www.youtube.com/embed/CRprwvlO0gw" title="TEngine scene editor demo" allowfullscreen loading="lazy"></iframe>
-      </div>
       <div class="carousel" data-carousel tabindex="0" role="group" aria-roledescription="carousel" aria-label="TEngine images">
         <div class="viewport">
           <figure class="slide"><img src="images/TEngine.png" alt="A scene rendered in TEngine"><figcaption>Scene render</figcaption></figure>
