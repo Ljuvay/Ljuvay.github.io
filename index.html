@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dylan Kauffman | Graphics and rendering</title>
-<meta name="description" content="Dylan Kauffman, Clemson '27 Computer Science. Real-time rendering, ray marching, and physically based simulation in C++. Portfolio, resume, and projects.">
+<meta name="description" content="Dylan Kauffman, Clemson '27 Computer Science. Real-time rendering, ray marching, and physically based simulation in C++. Applying to MS programs in graphics for fall 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dylan Kauffman | Graphics and rendering">
+<meta property="og:description" content="Real-time rendering, ray marching, and physically based simulation in C++.">
+<meta property="og:image" content="https://ljuvay.github.io/images/TEngine.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2315181d'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23f56600'%3EDK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -72,27 +78,45 @@
   h2 { margin: 0 0 16px; font-size: 1.6rem; font-weight: 750; font-stretch: 85%; letter-spacing: -0.01em; }
   h3 { margin: 28px 0 4px; font-size: 1.1rem; font-weight: 700; }
   p { margin: 0 0 14px; max-width: 68ch; }
+  ul { margin: 0 0 14px; padding-left: 1.2rem; max-width: 68ch; }
+  li { margin-bottom: 4px; }
 
-  /* Portfolio */
-  .reel {
-    aspect-ratio: 16 / 9;
-    background: var(--ink);
-    margin-bottom: 40px;
-  }
-  .reel video, .reel iframe { display: block; width: 100%; height: 100%; border: 0; }
+  /* Portfolio projects */
+  .project { padding: 36px 0; border-top: 1px solid var(--line); }
+  .project:first-of-type { border-top: 0; padding-top: 0; }
+  .project h2 { margin-bottom: 2px; }
+  .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
+  .project-links { display: flex; gap: 20px; flex-wrap: wrap; margin: 0 0 18px; font-weight: 650; }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
+  .reel { aspect-ratio: 16 / 9; background: var(--ink); max-width: 720px; margin: 0 0 12px; }
+  .reel iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+  /* Image carousel: one image box per project, with arrows */
+  .carousel { position: relative; max-width: 820px; margin-top: 8px; }
+  .carousel:focus-visible { outline-offset: 6px; }
+  .viewport { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .slide { margin: 0; }
+  .slide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(21, 24, 29, 0.72);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
   }
-  .grid figure { margin: 0; aspect-ratio: 4 / 3; background: #000; overflow: hidden; }
-  .grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 720px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    .wrap { padding: 0 16px; }
-    nav[role="tablist"] { gap: 20px; }
-  }
+  .arrow:hover { background: var(--ink); }
+  .arrow.prev { left: 10px; }
+  .arrow.next { right: 10px; }
+  .carousel-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 6px; color: var(--muted); font-size: 0.9rem; }
+  .counter { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .carousel[data-single] .arrow, .carousel[data-single] .counter { display: none; }
 
   /* Resume */
   .button {
@@ -105,9 +129,13 @@
   }
   .button:hover { background: #2b313a; }
   .role { color: var(--muted); margin: 0 0 6px; }
-  ul { margin: 0 0 14px; padding-left: 1.2rem; max-width: 68ch; }
 
   footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
+    nav[role="tablist"] { gap: 20px; }
+  }
 </style>
 </head>
 <body>
@@ -115,7 +143,7 @@
 <header>
   <div class="wrap">
     <h1>Dylan Kauffman</h1>
-    <p class="tagline">Computer Science at Clemson, class of 2027. I work in C++ on real-time rendering, ray marching, and physically based simulation.</p>
+    <p class="tagline">Computer Science at Clemson, class of 2027. I work in C++ on real-time rendering, ray marching, and physically based simulation, and I'm applying to MS programs in graphics for fall 2027.</p>
     <p class="links">
       <a href="https://github.com/Ljuvay">GitHub</a>
       <a href="https://www.youtube.com/@Luvayy/featured">YouTube dev logs</a>
@@ -132,31 +160,145 @@
 <main class="wrap">
 
   <!-- PORTFOLIO -->
+  <!--
+    To add an image to a project, copy one <figure class="slide"> line inside that
+    project's carousel and change the file name, alt text, and caption.
+  -->
   <section id="portfolio" role="tabpanel" aria-labelledby="tab-portfolio">
-    <h2>Demo reel</h2>
-    <div class="reel">
-      <!-- Swap this video ID for your demo reel when it's ready -->
-      <iframe src="https://www.youtube.com/embed/CRprwvlO0gw" title="TEngine scene editor demo" allowfullscreen loading="lazy"></iframe>
-      <!-- Or host an mp4 in your repo (GitHub web upload limit is 25 MB):
-      <video controls preload="metadata" poster="images/reel-poster.jpg">
-        <source src="video/demo-reel.mp4" type="video/mp4">
-      </video>
-      -->
-    </div>
 
-    <h2>Renders</h2>
-    <div class="grid">
-      <figure><img loading="lazy" src="images/TEngine.png" alt="TEngine scene render"></figure>
-      <figure><img loading="lazy" src="images/terrain.png" alt="Terrain render"></figure>
-      <figure><img loading="lazy" src="images/wetmaterials.png" alt="Wet materials render"></figure>
-      <figure><img loading="lazy" src="images/mandelbulb.png" alt="Mandelbulb ray-marched render"></figure>
-      <figure><img loading="lazy" src="images/FractalTower.png" alt="Fractal tower render"></figure>
-      <figure><img loading="lazy" src="images/Bunny.png" alt="Stanford Bunny render"></figure>
-      <figure><img loading="lazy" src="images/wisp.png" alt="Volumetric wisp render"></figure>
-      <figure><img loading="lazy" src="images/noise.png" alt="Volumetric noise render"></figure>
-      <figure><img loading="lazy" src="images/pyro.png" alt="Pyroclastic volume render"></figure>
-      <figure><img loading="lazy" src="images/spheres.png" alt="Spheres render"></figure>
-    </div>
+    <article class="project" id="tengine">
+      <h2>TEngine</h2>
+      <p class="meta">Personal project &middot; C++, OpenGL, GLSL, ImGui</p>
+      <p>A custom real-time rendering engine I'm building from scratch as a testbed for rendering techniques.</p>
+      <ul>
+        <li>Forward-rendering pipeline with scene and resource management and a submit/flush draw path.</li>
+        <li>Multi-light Blinn-Phong shading and shadow mapping.</li>
+        <li>Chunk-based terrain with height-based material blending.</li>
+        <li>ImGui runtime editor for changing the scene while it runs.</li>
+      </ul>
+      <p class="project-links">
+        <a href="https://github.com/Ljuvay/TEngine">Code</a>
+        <a href="https://www.youtube.com/@Luvayy/featured">Dev logs</a>
+      </p>
+      <div class="reel">
+        <iframe src="https://www.youtube.com/embed/CRprwvlO0gw" title="TEngine scene editor demo" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="carousel" data-carousel tabindex="0" role="group" aria-roledescription="carousel" aria-label="TEngine images">
+        <div class="viewport">
+          <figure class="slide"><img src="images/TEngine.png" alt="A scene rendered in TEngine"><figcaption>Scene render</figcaption></figure>
+        <!-- To add an image, copy one <figure class="slide"> line above and change the file name, alt text, and caption -->
+        <button class="arrow prev" type="button" aria-label="Previous image">&#8249;</button>
+        <button class="arrow next" type="button" aria-label="Next image">&#8250;</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="rain-engine">
+      <h2>Rain Engine</h2>
+      <p class="meta">Course project, CPSC 4050 &middot; C++, OpenGL, GLSL, ImGui</p>
+      <p>A renderer for physically based wet surfaces. The next version of TEngine is built on its architecture.</p>
+      <ul>
+        <li>Cook-Torrance shading with GGX distribution, Smith geometry, and Schlick Fresnel, plus normal mapping and ambient occlusion.</li>
+        <li>A procedural noise mask decides which areas are wet. Wet areas get darker and smoother, and puddle areas can be smoother still.</li>
+        <li>An optional thin-film term replaces the Fresnel reflectance in wet areas to approximate a layer of water.</li>
+        <li>Live ImGui editor for scenes, transforms, texture slots, and material parameters. Three demo scenes.</li>
+      </ul>
+      <p class="project-links">
+        <a href="https://github.com/Ljuvay/Rain-Engine">Code</a>
+      </p>
+      <div class="carousel" data-carousel tabindex="0" role="group" aria-roledescription="carousel" aria-label="Rain Engine images">
+        <div class="viewport">
+          <figure class="slide"><img src="images/wetmaterials.png" alt="Wet and dry materials rendered in Rain Engine"><figcaption>Wet materials</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/Alley.png" alt="Alleyway scene with wet brick and concrete"><figcaption>Alleyway scene</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/Picnic.png" alt="Picnic table scene"><figcaption>Picnic scene</figcaption></figure>
+        <!-- To add an image, copy one <figure class="slide"> line above and change the file name, alt text, and caption -->
+        <button class="arrow prev" type="button" aria-label="Previous image">&#8249;</button>
+        <button class="arrow next" type="button" aria-label="Next image">&#8250;</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="ray-marcher-8190">
+      <h2>Level-Set and Volume Ray Marcher</h2>
+      <p class="meta">Graduate course project, CPSC 8190 Physically Based Visual Effects &middot; C++, OpenMP, OpenEXR</p>
+      <p>A CPU ray marcher for implicit surfaces and volumes, with the ray marcher, renderer, and scene system written from scratch.</p>
+      <ul>
+        <li>Implicit shapes combined with CSG operations, and level sets built from meshes.</li>
+        <li>Gridless advection of the Stanford Bunny's ears while the body stays fixed, plus pyroclastic displacement of the bunny.</li>
+        <li>Procedural noise, terrain, and deep shadow maps, rendered as volumes.</li>
+        <li>OpenMP parallel rendering, writing EXR frames for 120-frame turntables.</li>
+      </ul>
+      <p class="project-links">
+        <a href="https://github.com/Ljuvay/CPSC-8190-PBVE">Code</a>
+        <a href="https://youtu.be/zZmuLOguXPs">Stanford Bunny demo</a>
+      </p>
+      <div class="carousel" data-carousel tabindex="0" role="group" aria-roledescription="carousel" aria-label="Level-set and volume ray marcher images">
+        <div class="viewport">
+          <figure class="slide"><img src="images/earAdvection.0119.png" alt="Stanford Bunny with its ears advected while the body stays fixed"><figcaption>Gridless advection of the bunny's ears, frame 119</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/advection.0100.png" alt="Stanford Bunny during advection"><figcaption>Bunny advection, frame 100</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/Bunny.png" alt="Stanford Bunny rendered from a level set"><figcaption>Stanford Bunny level set</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/pyro.png" alt="Pyroclastic volume render"><figcaption>Pyroclastic volume</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/wisp.png" alt="Volumetric wisp render"><figcaption>Volumetric wisp</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/noise.png" alt="Volume generated from procedural noise"><figcaption>Volume from procedural noise</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/terrain.png" alt="Terrain with grass rendered by ray marching"><figcaption>Terrain with grass</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/spheres.png" alt="Spheres rendered by ray marching"><figcaption>Sphere scene</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/christmas.gif" alt="Volumetric Christmas scene, extra credit"><figcaption>Christmas scene (extra credit)</figcaption></figure>
+        <!-- To add an image, copy one <figure class="slide"> line above and change the file name, alt text, and caption -->
+        <button class="arrow prev" type="button" aria-label="Previous image">&#8249;</button>
+        <button class="arrow next" type="button" aria-label="Next image">&#8250;</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="pragma-engine">
+      <h2>Pragma Engine</h2>
+      <p class="meta">Course project, CPSC 3220 Operating Systems &middot; C++20, CMake, std::thread, TinyEXR</p>
+      <p>A multithreaded CPU ray marcher for signed distance field scenes, used to compare ways of dividing work across threads.</p>
+      <ul>
+        <li>Procedural SDF scenes, including a Mandelbulb and a fractal tower, shaded by step count.</li>
+        <li>Frames split into tiles and rendered by worker threads with static and dynamic scheduling.</li>
+        <li>Up to 5.85x speedup over a single thread. Dynamic scheduling cut 8-thread render time about 15% compared with static.</li>
+      </ul>
+      <p class="project-links">
+        <a href="https://github.com/Ljuvay/Pragma-Engine">Code</a>
+      </p>
+      <div class="carousel" data-carousel tabindex="0" role="group" aria-roledescription="carousel" aria-label="Pragma Engine images">
+        <div class="viewport">
+          <figure class="slide"><img src="images/mandelbulb.png" alt="Mandelbulb fractal rendered by ray marching"><figcaption>Mandelbulb</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/FractalTower.png" alt="Fractal tower rendered by ray marching"><figcaption>Fractal tower</figcaption></figure>
+        <!-- To add an image, copy one <figure class="slide"> line above and change the file name, alt text, and caption -->
+        <button class="arrow prev" type="button" aria-label="Previous image">&#8249;</button>
+        <button class="arrow next" type="button" aria-label="Next image">&#8250;</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="simulation">
+      <h2>Physical Modeling and Animation</h2>
+      <p class="meta">Course project, CPSC 4190 &middot; C++, OpenGL</p>
+      <p>Six simulations built on my own engine instead of the provided starter framework, running on a fixed-timestep loop.</p>
+      <ul>
+        <li>Particle motion, SPH fluid, soft-body dynamics, rigid-body dynamics, and flocking.</li>
+        <li>Extra credit: coupled rigid and soft bodies.</li>
+      </ul>
+      <p class="project-links">
+        <a href="https://github.com/Ljuvay/CPSC-4190-Physical-Modeling">Code and screenshots</a>
+      </p>
+      <div class="carousel" data-carousel tabindex="0" role="group" aria-roledescription="carousel" aria-label="Physical modeling and animation images">
+        <div class="viewport">
+          <figure class="slide"><img src="images/SPHDynamics.png" alt="SPH fluid simulation"><figcaption>SPH dynamics</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/RigidAndSoftBodyDynamics.png" alt="Coupled rigid and soft body simulation"><figcaption>Rigid-soft body coupling (extra credit)</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/Flocking.png" alt="Flocking simulation"><figcaption>Flocking</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/SoftBodyDynamics.png" alt="Soft-body simulation"><figcaption>Soft-body dynamics</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/RigidBodyDynamics.png" alt="Rigid-body simulation"><figcaption>Rigid-body dynamics</figcaption></figure>
+          <figure class="slide"><img loading="lazy" src="images/ParticleMotion.png" alt="Particle motion simulation"><figcaption>Particle motion</figcaption></figure>
+        <!-- To add an image, copy one <figure class="slide"> line above and change the file name, alt text, and caption -->
+        <button class="arrow prev" type="button" aria-label="Previous image">&#8249;</button>
+        <button class="arrow next" type="button" aria-label="Next image">&#8250;</button>
+        </div>
+      </div>
+    </article>
+
   </section>
 
   <!-- RESUME -->
@@ -182,24 +324,13 @@
     </ul>
 
     <h3>Projects</h3>
-    <p class="role"><a href="https://github.com/Ljuvay/TEngine">TEngine</a>, custom real-time rendering engine. C++, OpenGL, GLSL, ImGui.</p>
+    <p>Details, images, and code for each are on the <a href="#portfolio">Portfolio</a> tab.</p>
     <ul>
-      <li>Modular engine with scene and resource management, CPU/GPU mesh separation, and a submit/flush forward-rendering pipeline.</li>
-      <li>Multi-light Blinn-Phong shading, shadow mapping, and chunk-based terrain with height-based material blending.</li>
-      <li>ImGui runtime editor for scene control and graphics experimentation. <a href="https://youtu.be/CRprwvlO0gw">Scene editor demo</a>.</li>
-    </ul>
-    <p class="role"><a href="https://github.com/Ljuvay/Pragma-Engine">Pragma Engine</a>, multithreaded SDF ray marcher. C++20, CMake, std::thread, TinyEXR.</p>
-    <ul>
-      <li>Modular CPU ray marcher for procedural SDF scenes, including Mandelbulb and fractal geometry.</li>
-      <li>Tile-based parallel rendering with static and dynamic scheduling. Up to 5.85x speedup over single-thread. Dynamic scheduling cut 8-thread render time about 15% versus static.</li>
-    </ul>
-    <p class="role">SDF and level-set rendering, Physically Based Visual Effects. C++, OpenEXR, OpenMP.</p>
-    <ul>
-      <li>CPU ray marcher with implicit shapes, CSG operations, and mesh-derived level sets. 120-frame EXR turntables parallelized with OpenMP. <a href="https://youtu.be/zZmuLOguXPs">Stanford Bunny demo</a>.</li>
-    </ul>
-    <p class="role">Physics simulation engine, Physical Modeling and Animation. C++, OpenGL.</p>
-    <ul>
-      <li>Particle, SPH fluid, soft-body, rigid-body, flocking, and coupled rigid/soft-body simulations on a fixed-timestep loop.</li>
+      <li><strong>TEngine.</strong> Custom real-time rendering engine with multi-light Blinn-Phong, shadow mapping, and chunk-based terrain.</li>
+      <li><strong>Rain Engine.</strong> Physically based wet-surface renderer with a thin-film Fresnel term and a live ImGui editor.</li>
+      <li><strong>Level-set and volume ray marcher.</strong> CPU ray marcher with CSG, mesh level sets, and volumetric effects, parallelized with OpenMP.</li>
+      <li><strong>Pragma Engine.</strong> Multithreaded SDF ray marcher with up to 5.85x speedup over a single thread.</li>
+      <li><strong>Physics simulation engine.</strong> Particle, SPH fluid, soft-body, rigid-body, flocking, and coupled rigid/soft-body simulations.</li>
     </ul>
 
     <h3>Teaching</h3>
@@ -219,24 +350,10 @@
   <!-- ABOUT -->
   <section id="about" role="tabpanel" aria-labelledby="tab-about" hidden>
     <h2>About</h2>
-    <p>I'm a computer science student at Clemson University (B.S., expected May 2027, minor in mathematics). I work primarily in C++ on computer graphics, real-time rendering, and physically based simulation. I'm applying to MS programs in graphics for fall 2027.</p>
-    <p>I'm building <a href="https://github.com/Ljuvay/TEngine">TEngine</a>, a custom C++/OpenGL engine, and studying real-time rendering through an independent study. I also do undergraduate research at <a href="https://clemsondevlab.com/">DevLab@Clemson</a> and TA for CPSC 1020.</p>
-
-    <h3>Interests</h3>
-    <ul>
-      <li>Physically based rendering</li>
-      <li>Physics simulation</li>
-      <li>Global illumination</li>
-    </ul>
-
-    <h3>Hobbies</h3>
-    <ul>
-      <li>Weight lifting</li>
-      <li>Learning piano</li>
-      <li>Escape from Tarkov</li>
-    </ul>
-
-    <p>Follow the engine work on my <a href="https://www.youtube.com/@Luvayy/featured">YouTube dev logs</a>. Email me at <a href="mailto:dckauff@clemson.edu">dckauff@clemson.edu</a> or find me on <a href="https://github.com/Ljuvay">GitHub</a>.</p>
+    <p>I'm a computer science student at Clemson University (B.S., expected May 2027, minor in mathematics). I switched into computer science later than most of my classmates, and graphics is the part of it I kept coming back to: building the renderer or simulation myself is how I learn how it works.</p>
+    <p>Right now I'm building <a href="#tengine">TEngine</a>, studying real-time rendering through an independent study, taking graduate courses in graphics and physically based visual effects, and doing undergraduate research at <a href="https://clemsondevlab.com/">DevLab@Clemson</a>. I'm applying to MS programs in graphics for fall 2027.</p>
+    <p>Outside of school I lift weights, I'm learning piano, and I play Escape from Tarkov.</p>
+    <p>Email me at <a href="mailto:dckauff@clemson.edu">dckauff@clemson.edu</a>, find the code on <a href="https://github.com/Ljuvay">GitHub</a>, or follow the engine work on my <a href="https://www.youtube.com/@Luvayy/featured">YouTube dev logs</a>.</p>
   </section>
 
 </main>
@@ -263,7 +380,15 @@
 
     function route() {
       var id = location.hash.slice(1);
-      show(ids.indexOf(id) > -1 ? id : "portfolio");
+      if (ids.indexOf(id) > -1) { show(id); return; }
+      // A project anchor such as #tengine belongs to the Portfolio tab
+      var target = id && document.getElementById(id);
+      if (target && target.closest("#portfolio")) {
+        show("portfolio");
+        target.scrollIntoView();
+        return;
+      }
+      show("portfolio");
     }
 
     tabs.forEach(function (t, i) {
@@ -278,6 +403,43 @@
 
     window.addEventListener("hashchange", route);
     route();
+
+    // Image carousels: one image box per project, with arrows and arrow keys
+    Array.prototype.forEach.call(document.querySelectorAll("[data-carousel]"), function (box) {
+      var slides = Array.prototype.slice.call(box.querySelectorAll(".slide"));
+      var prev = box.querySelector(".prev");
+      var next = box.querySelector(".next");
+      var foot = document.createElement("div");
+      foot.className = "carousel-foot";
+      var capEl = document.createElement("span");
+      var count = document.createElement("span");
+      count.className = "counter";
+      foot.appendChild(capEl);
+      foot.appendChild(count);
+      box.appendChild(foot);
+      var i = 0;
+
+      function render() {
+        slides.forEach(function (sl, n) { sl.hidden = n !== i; });
+        var fc = slides[i].querySelector("figcaption");
+        capEl.textContent = fc ? fc.textContent : "";
+        count.textContent = (i + 1) + " / " + slides.length;
+        slides.forEach(function (sl) {
+          var c = sl.querySelector("figcaption");
+          if (c) c.hidden = true;
+        });
+      }
+      function go(d) { i = (i + d + slides.length) % slides.length; render(); }
+
+      if (slides.length < 2) { box.setAttribute("data-single", ""); }
+      prev.addEventListener("click", function () { go(-1); });
+      next.addEventListener("click", function () { go(1); });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      });
+      render();
+    });
   })();
 </script>
 </body>
