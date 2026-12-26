@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dylan Kauffman | Graphics and rendering</title>
-<meta name="description" content="Dylan Kauffman, Clemson '27 Computer Science. Real-time rendering, ray marching, and physically based simulation in C++. Applying to MS programs in graphics for fall 2027.">
+<meta name="description" content="Dylan Kauffman, Clemson University Computer Science class of 2027. C++ game engine development, real-time rendering, and physically based simulation.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dylan Kauffman | Graphics and rendering">
 <meta property="og:description" content="Real-time rendering, ray marching, and physically based simulation in C++.">
@@ -12,17 +12,20 @@
 <meta property="og:image" content="https://dylankauffman.com/images/TEngine.png">
 <link rel="canonical" href="https://dylankauffman.com/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2315181d'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23f56600'%3EDK%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#EEF2EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2325352E'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23EEF2EF'%3EDK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #e9ebee;
-    --ink: #15181d;
-    --muted: #566070;
-    --line: #c5cad2;
-    --accent: #f56600; /* Clemson orange, used only for the active tab and focus */
+    /* Alpine Winter: snow, pine, mist, frost, evergreen */
+    --bg: #EEF2EF;
+    --ink: #25352E;
+    --muted: #586960;
+    --line: #CCD6CF;
+    --accent: #426B5B;
+    --accent-hover: #304F43;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: auto; }
@@ -34,8 +37,8 @@
     font-size: 1.0625rem;
     line-height: 1.6;
   }
-  a { color: var(--ink); text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -72,8 +75,8 @@
     color: var(--muted);
     cursor: pointer;
   }
-  [role="tab"]:hover { color: var(--ink); }
-  [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  [role="tab"]:hover { color: var(--accent-hover); }
+  [role="tab"][aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 
   main { padding: 36px 0 80px; }
   section[hidden] { display: none; }
@@ -107,7 +110,7 @@
     height: 44px;
     border: 0;
     border-radius: 50%;
-    background: rgba(21, 24, 29, 0.72);
+    background: rgba(37, 53, 46, 0.72);
     color: #fff;
     font-size: 1.6rem;
     line-height: 1;
@@ -129,14 +132,15 @@
     font-weight: 650;
     text-decoration: none;
   }
-  .button:hover { background: #2b313a; }
+  .button:hover { background: var(--accent-hover); color: var(--bg); }
   .role { color: var(--muted); margin: 0 0 6px; }
 
   footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 0.95rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; }
 
   @media (max-width: 720px) {
     .wrap { padding: 0 16px; }
-    nav[role="tablist"] { gap: 20px; }
+    nav[role="tablist"] { flex-wrap: wrap; column-gap: 20px; row-gap: 0; }
   }
 </style>
 </head>
@@ -145,7 +149,7 @@
 <header>
   <div class="wrap">
     <h1>Dylan Kauffman</h1>
-    <p class="tagline">Computer Science at Clemson, class of 2027. I work in C++ on real-time rendering, ray marching, and physically based simulation, and I'm applying to MS programs in graphics for fall 2027.</p>
+    <p class="tagline">Computer Science at Clemson, class of 2027. I'm building my own game engine in C++ and exploring real-time rendering, physically based simulation, and game development.</p>
     <p class="links">
       <a href="https://github.com/Ljuvay">GitHub</a>
       <a href="https://www.youtube.com/@Luvayy/featured">YouTube dev logs</a>
@@ -153,6 +157,8 @@
     </p>
     <nav role="tablist" aria-label="Sections">
       <button role="tab" id="tab-portfolio" aria-controls="portfolio" data-tab="portfolio">Portfolio</button>
+      <button role="tab" id="tab-tengine" aria-controls="tengine" data-tab="tengine">TEngine</button>
+      <button role="tab" id="tab-research" aria-controls="research" data-tab="research">Research</button>
       <button role="tab" id="tab-resume" aria-controls="resume" data-tab="resume">Resume</button>
       <button role="tab" id="tab-about" aria-controls="about" data-tab="about">About</button>
     </nav>
@@ -181,10 +187,10 @@
       </div>
     </article>
 
-    <article class="project" id="tengine">
-      <h2>TEngine</h2>
-      <p class="meta">Personal project &middot; C++, OpenGL, GLSL, ImGui</p>
-      <p>A custom real-time rendering engine I'm building from scratch as a testbed for rendering techniques.</p>
+    <article class="project" id="tengine-legacy">
+      <h2>TEngine (Legacy)</h2>
+      <p class="meta">Archived personal project &middot; C++, OpenGL, GLSL, ImGui</p>
+      <p>The original iteration of my custom real-time rendering engine, preserved as a record of my early graphics work. Development continues in the <a href="#tengine">TEngine rewrite</a>.</p>
       <ul>
         <li>Forward-rendering pipeline with scene and resource management and a submit/flush draw path.</li>
         <li>Multi-light Blinn-Phong shading and shadow mapping.</li>
@@ -192,12 +198,12 @@
         <li>ImGui runtime editor for changing the scene while it runs.</li>
       </ul>
       <p class="project-links">
-        <a href="https://github.com/Ljuvay/TEngine">Code</a>
-        <a href="https://www.youtube.com/@Luvayy/featured">Dev logs</a>
+        <a href="https://github.com/Ljuvay/TEngine-Legacy">Archived code</a>
+        <a href="#tengine">Current engine</a>
       </p>
-      <div class="carousel" data-carousel tabindex="0" role="group" aria-roledescription="carousel" aria-label="TEngine images">
+      <div class="carousel" data-carousel tabindex="0" role="group" aria-roledescription="carousel" aria-label="Original TEngine images">
         <div class="viewport">
-          <figure class="slide"><img src="images/TEngine.png" alt="A scene rendered in TEngine"><figcaption>Scene render</figcaption></figure>
+          <figure class="slide"><img src="images/TEngine.png" alt="A scene rendered in the original TEngine"><figcaption>Scene render from the original engine</figcaption></figure>
         <!-- To add an image, copy one <figure class="slide"> line above and change the file name, alt text, and caption -->
         <button class="arrow prev" type="button" aria-label="Previous image">&#8249;</button>
         <button class="arrow next" type="button" aria-label="Next image">&#8250;</button>
@@ -314,6 +320,70 @@
 
   </section>
 
+  <!-- TENGINE -->
+  <section id="tengine" role="tabpanel" aria-labelledby="tab-tengine" hidden>
+    <article class="project">
+      <h2>TEngine</h2>
+      <p class="meta">Ongoing personal project &middot; C++, OpenGL, GLSL, ImGui</p>
+      <p>TEngine is my custom game engine, focused on real-time rendering, physics simulation, and engine architecture. This rewrite is the foundation for Turbulent, a long-term personal game project.</p>
+      <p>I started learning graphics programming to understand what was happening behind the scenes in the games I grew up playing. TEngine is my playground for exploring graphics, sound, and atmosphere while learning along the way.</p>
+      <p class="project-links">
+        <a href="https://github.com/Ljuvay/TEngine">GitHub repository</a>
+        <a href="https://www.youtube.com/@Luvayy/featured">Dev logs</a>
+        <a href="#tengine-legacy">Original TEngine</a>
+      </p>
+
+      <h3>Current development</h3>
+      <p>The immediate goal is a simple playable environment with first-person movement and dynamic weather. The engine already has a forward rendering pipeline, asset and material management, scene management, and an ImGui editor for runtime controls.</p>
+      <ul>
+        <li>Basic physics, collision detection, and first-person movement.</li>
+        <li>A simple test map to explore on foot.</li>
+        <li>Particle systems for rain and snow.</li>
+      </ul>
+
+      <h3>Gallery</h3>
+      <p class="meta">Screenshots and demonstrations coming soon.</p>
+
+      <h3>Turbulent</h3>
+      <p>Turbulent is a long-term game project inspired by survival and extraction shooters. I'm interested in creating immersive environments through rendering, simulation, sound, and atmosphere. For now, I'm focusing on building the engine and the foundations for gameplay.</p>
+
+      <h3>Development updates</h3>
+      <p class="role">December 2026 &middot; TEngine rewrite</p>
+      <p>The original TEngine has been archived, and development has moved to the new engine. My next milestone is a walkable environment with basic physics and weather effects.</p>
+    </article>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research" role="tabpanel" aria-labelledby="tab-research" hidden>
+    <h2>Research</h2>
+    <p>My research interests include real-time rendering, ray tracing, global illumination, physically based light transport, and rendering architectures. At Clemson, I'm exploring these topics through an independent study while working on software engineering research with DevLab.</p>
+
+    <article class="project">
+      <h2>Real-Time Rendering and Spectral Light Transport</h2>
+      <p class="meta">Independent study, Clemson University &middot; August 2026 &ndash; present<br>Advisor: Dr. Daljit Singh Dhillon</p>
+      <p>I'm studying rendering techniques through technical literature and hands-on experimentation, with a particular interest in the optical behavior of materials and how it can be represented in rendering systems.</p>
+      <ul>
+        <li>Spectral rendering and wavelength-dependent Fresnel reflectance.</li>
+        <li>Polarization and thin-film interference.</li>
+        <li>Experiments with GLSL and PBRT-v4 to explore physically based light transport.</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <h2>LLM-Assisted Software Maintenance</h2>
+      <p class="meta">Undergraduate researcher, Clemson DevLab &middot; 2026 &ndash; present<br>Advisor: Dr. Paige Rodeghero</p>
+      <p>Our research examines unintended changes in LLM-generated software refactoring patches. My work involves identifying and categorizing refactoring commits from Python repositories and comparing LLM-generated patches with human-authored changes.</p>
+      <p class="project-links"><a href="https://clemsondevlab.com/">DevLab@Clemson</a></p>
+    </article>
+
+    <article class="project" id="publications">
+      <h2>Publications and Manuscripts</h2>
+      <p><strong>Research on LLM-assisted software refactoring</strong></p>
+      <p class="meta">Manuscript under review</p>
+      <p>Full citation details will be added when they can be shared publicly.</p>
+    </article>
+  </section>
+
   <!-- RESUME -->
   <section id="resume" role="tabpanel" aria-labelledby="tab-resume" hidden>
     <h2>Resume</h2>
@@ -325,6 +395,7 @@
     <p>Coursework: Computer Graphics (Grad), Physically Based Visual Effects (Grad), Physical Modeling and Animation.</p>
 
     <h3>Research and independent study</h3>
+    <p>For more information, see the <a href="#research">Research</a> tab.</p>
     <p class="role">Undergraduate Researcher, Clemson DevLab. 2026 to present. Advisor: Dr. Paige Rodeghero.</p>
     <ul>
       <li>Selected popular Python repositories, identified and categorized refactoring commits, and organized them for LLM-based reproduction and patch comparison.</li>
@@ -337,9 +408,9 @@
     </ul>
 
     <h3>Projects</h3>
-    <p>Details, images, and code for each are on the <a href="#portfolio">Portfolio</a> tab.</p>
+    <p>Details, images, and code are on the <a href="#portfolio">Portfolio</a> and <a href="#tengine">TEngine</a> tabs.</p>
     <ul>
-      <li><strong>TEngine.</strong> Custom real-time rendering engine with multi-light Blinn-Phong, shadow mapping, and chunk-based terrain.</li>
+      <li><strong>TEngine.</strong> Custom C++/OpenGL game engine rewrite in active development. The archived original engine implemented multi-light Blinn-Phong, shadow mapping, and chunk-based terrain.</li>
       <li><strong>Rain Engine.</strong> Physically based wet-surface renderer with a thin-film Fresnel term and a live ImGui editor.</li>
       <li><strong>Level-set and volume ray marcher.</strong> CPU ray marcher with CSG, mesh level sets, and volumetric effects, parallelized with OpenMP.</li>
       <li><strong>Pragma Engine.</strong> Multithreaded SDF ray marcher with up to 5.85x speedup over a single thread.</li>
@@ -364,7 +435,7 @@
   <section id="about" role="tabpanel" aria-labelledby="tab-about" hidden>
     <h2>About</h2>
     <p>I'm a computer science student at Clemson University (B.S., expected May 2027, minor in mathematics). I switched into computer science later than most of my classmates, and graphics is the part of it I kept coming back to: building the renderer or simulation myself is how I learn how it works.</p>
-    <p>Right now I'm building <a href="#tengine">TEngine</a>, studying real-time rendering through an independent study, taking graduate courses in graphics and physically based visual effects, and doing undergraduate research at <a href="https://clemsondevlab.com/">DevLab@Clemson</a>. I'm applying to MS programs in graphics for fall 2027.</p>
+    <p>Right now I'm building <a href="#tengine">TEngine</a>, studying <a href="#research">real-time rendering through an independent study</a>, taking graduate courses in graphics and physically based visual effects, and doing undergraduate research at <a href="https://clemsondevlab.com/">DevLab@Clemson</a>. I'm applying to MS programs in graphics for fall 2027.</p>
     <p>Outside of school I lift weights, I'm learning piano, and I play Escape from Tarkov.</p>
     <p>Email me at <a href="mailto:dckauff@clemson.edu">dckauff@clemson.edu</a>, find the code on <a href="https://github.com/Ljuvay">GitHub</a>, or follow the engine work on my <a href="https://www.youtube.com/@Luvayy/featured">YouTube dev logs</a>.</p>
   </section>
@@ -372,12 +443,15 @@
 </main>
 
 <footer>
-  <div class="wrap">Dylan Kauffman, Clemson University</div>
+  <div class="wrap">
+    <span>Dylan Kauffman, Clemson University</span>
+    <span>Last updated <time datetime="2026-12">December 2026</time></span>
+  </div>
 </footer>
 
 <script>
   (function () {
-    var ids = ["portfolio", "resume", "about"];
+    var ids = ["portfolio", "tengine", "research", "resume", "about"];
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
 
     function show(id) {
@@ -394,12 +468,15 @@
     function route() {
       var id = location.hash.slice(1);
       if (ids.indexOf(id) > -1) { show(id); return; }
-      // A project anchor such as #tengine belongs to the Portfolio tab
+      // Section anchors open the tab that contains the target.
       var target = id && document.getElementById(id);
-      if (target && target.closest("#portfolio")) {
-        show("portfolio");
-        target.scrollIntoView();
-        return;
+      if (target) {
+        var panel = target.closest('[role="tabpanel"]');
+        if (panel && ids.indexOf(panel.id) > -1) {
+          show(panel.id);
+          target.scrollIntoView();
+          return;
+        }
       }
       show("portfolio");
     }
